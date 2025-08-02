@@ -1,0 +1,20 @@
+{
+  "A-1000": {
+    "composition": [
+      "Tm4 Sn4 Rh4",
+      "Tm4 Sn4 Rh4"
+    ]
+  },
+  "A-1001": {
+    "composition": [
+      "Y6 Al2 In4 Ga4 Pd2",
+      "Al1 Ga2 In2 Pd1 Y3"
+    ]
+  },
+  "A-1002": {
+    "composition": [
+      "Ba2 Pb2 Cl8",
+      "Ba1 Cl4 Pb1"
+    ]
+  }
+}

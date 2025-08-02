@@ -1,0 +1,64 @@
+# Default configuration for CrysformerV2
+
+# Model architecture
+model:
+  pxrd_dim: 5000          # PXRD input dimension
+  atom_features: 128      # Atom embedding dimension
+  hidden_dim: 512         # Hidden dimension
+  num_layers: 12          # Number of transformer layers
+  num_heads: 8            # Number of attention heads
+  dropout: 0.1            # Dropout rate
+  num_atom_types: 100     # Maximum number of atom types
+  max_atoms: 200          # Maximum atoms per structure
+  
+  # CNN for PXRD encoding
+  pxrd_channels: [128, 256, 512]
+  pxrd_kernel_sizes: [7, 5, 3]
+  
+  # Lattice symmetry
+  lattice_types: ['cubic', 'tetragonal', 'orthorhombic', 'hexagonal', 
+                  'trigonal', 'monoclinic', 'triclinic']
+  discrete_angles: [30, 60, 90, 120, 150]
+
+# Training parameters
+training:
+  batch_size: 16
+  epochs: 100
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  gradient_clip: 1.0
+  
+  # Loss weights
+  loss_weights:
+    lattice_length: 1.0
+    lattice_angle: 0.5
+    position: 1.0
+    constraint: 0.1
+  
+  # Learning rate schedule
+  lr_schedule:
+    type: 'cosine'
+    warmup_epochs: 5
+    min_lr: 1.0e-6
+
+# Data parameters
+data:
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  
+  # Data augmentation
+  augmentation:
+    pxrd_noise: 0.02      # Add noise to PXRD
+    position_noise: 0.01  # Add noise to positions during training
+
+# Inference parameters
+inference:
+  temperature: 1.0        # Sampling temperature
+  min_distance: 1.5       # Minimum distance between atoms (Å)
+  
+# Hardware
+device:
+  cuda: true
+  num_workers: 4
+  pin_memory: true
